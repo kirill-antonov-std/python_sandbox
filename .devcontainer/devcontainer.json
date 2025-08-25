@@ -4,6 +4,9 @@
         "dockerfile": "Dockerfile",
         "context": ".."
     },
+    "mounts": [
+        "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached"
+    ],
     "customizations": {
         "vscode": {
             "settings": {
@@ -21,9 +24,7 @@
             ]
         }
     },
-    "containerEnv": {
-        "PYTHONPATH": ""
-    },
+    "workspaceFolder": "/workspace",
     "postCreateCommand": "pip install --upgrade pip && pip install -r requirements.txt",
     "remoteUser": "vscode"
 }
